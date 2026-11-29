@@ -100,6 +100,23 @@ body.wide .site-footer { margin-top: 0; }
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px 56px; }
 .cols h2 { font-size: 1.5rem; margin-bottom: 16px; }
 
+/* certification badges (images self-hosted in /badges/, copied from Credly) */
+.badges { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px 40px; }
+.badges li { display: flex; gap: 18px; align-items: flex-start; }
+.badges img, .badges .badge-ph { flex: 0 0 96px; width: 96px; height: 96px; }
+.badges strong { display: block; line-height: 1.3; }
+.badges .when { display: block; font-size: 15px; color: var(--muted); margin: 2px 0 4px; }
+.badges a { font-size: 15px; font-weight: 500; }
+.badge-ph { display: flex; align-items: center; justify-content: center; text-align: center; border-radius: 50%;
+  background: var(--chip); border: 1px solid var(--border); color: var(--accent); font-weight: 700; font-size: 14px; line-height: 1.2; }
+.certs-strip { padding: 48px 0; }
+.certs-strip h2 { font-size: 1.5rem; margin-bottom: 20px; }
+.badge-row { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+.badge-row img { display: block; width: 88px; height: 88px; }
+.badge-row .badge-ph { width: 88px; height: 88px; }
+.badge-row a:hover img { opacity: 0.85; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
 @media (max-width: 640px) {
   .band { padding: 44px 0; }
   .hero { padding: 36px 0 44px; }
