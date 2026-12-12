@@ -3,11 +3,14 @@
 body.wide .wrap { max-width: 1080px; padding: 0 24px; }
 body.wide { font-size: 17px; line-height: 1.55; }
 body.wide main { padding: 0; }
+body.wide main.notfound { padding: 64px 24px; }
 body.wide h1, body.wide h2, body.wide h3 { letter-spacing: -0.02em; }
 body.wide .site-footer { margin-top: 0; }
 
 .band { padding: 64px 0; }
 .band.tint { background: var(--chip); }
+.band:not(.tint) + .band:not(.tint) { border-top: 1px solid var(--border); }
+.page-head + .band { padding-top: 28px; }
 .band h2 { font-size: 2rem; line-height: 1.15; margin: 0 0 28px; font-weight: 700; }
 .kicker { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
 .muted { color: var(--muted); }
@@ -38,6 +41,7 @@ body.wide .site-footer { margin-top: 0; }
 .feed li:first-child { border-top: 0; }
 .feed time { flex: 0 0 52px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .feed span { min-width: 0; overflow-wrap: anywhere; }
+.feed li.feed-status { color: var(--muted); }
 .live .note { margin: 0; font-size: 15px; color: var(--muted); }
 
 /* day-one cards */

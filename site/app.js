@@ -42,10 +42,21 @@
     return place(e) + ": " + (text || String(e.kind || "event"));
   }
 
+  function setFeedStatus(msg) {
+    const li = document.createElement("li");
+    li.className = "feed-status";
+    li.textContent = msg;
+    $("feed").replaceChildren(li);
+  }
+
   get(HP + "recent.json").then((r) => {
     const evs = (r.events || []).filter((e) => e && Number.isFinite(e.t)).sort((a, b) => b.t - a.t);
-    if (!evs.length) return;
+    if (!evs.length) {
+      setFeedStatus("Quiet hour: no events recorded in the last 60 minutes.");
+      return;
+    }
     const feed = $("feed");
+    feed.replaceChildren();
     // one row per place, newest first: one busy bot would otherwise fill the whole panel
     const seen = new Set();
     const rows = evs.filter((e) => {
@@ -66,8 +77,10 @@
       feed.appendChild(li);
     }
     $("feed-note").textContent = fmt.format(evs.length) + " events in the last hour (times in UTC), published without IP addresses.";
-    $("live").hidden = false;
-  }).catch(warn);
+  }).catch((err) => {
+    setFeedStatus("Live feed unavailable right now.");
+    warn(err);
+  });
 
   get(HP + "stats.json").then((s) => {
     $("hp-sessions").textContent = fmt.format(s.totals.sessions || 0) + " attack sessions"
