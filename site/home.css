@@ -1,6 +1,5 @@
 /* uig.me home and /about/. Loaded after style.css (shared header, footer and tokens). */
 
-body.wide .wrap { max-width: 1080px; padding: 0 24px; }
 body.wide { font-size: 17px; line-height: 1.55; }
 body.wide main { padding: 0; }
 body.wide main.notfound { padding: 64px 24px; }
@@ -17,7 +16,7 @@ body.wide .site-footer { margin-top: 0; }
 
 /* hero */
 .hero { padding: 56px 0 64px; }
-.hero .wrap { display: flex; flex-wrap: wrap; gap: 48px 56px; align-items: center; }
+.hero .wrap { display: flex; flex-wrap: wrap; gap: 48px 56px; align-items: flex-start; }
 .hero-text { flex: 1 1 520px; display: flex; flex-direction: column; gap: 20px; }
 .hero h1 { font-size: clamp(2.2rem, 5vw, 3.375rem); line-height: 1.08; margin: 0; font-weight: 750; }
 .hero p { margin: 0; }
@@ -36,7 +35,7 @@ body.wide .site-footer { margin-top: 0; }
 .live { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .panel { border: 1.5px solid var(--text); border-radius: 12px; overflow: hidden; }
 .panel-head { margin: 0; padding: 12px 20px; background: var(--text); color: #fff; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; }
-.feed { list-style: none; margin: 0; padding: 0; font-size: 15px; min-height: 196px; }
+.feed { list-style: none; margin: 0; padding: 0; font-size: 15px; min-height: 268px; }
 .feed li { display: flex; gap: 16px; padding: 12px 20px; border-top: 1px solid var(--border); }
 .feed li:first-child { border-top: 0; }
 .feed time { flex: 0 0 52px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -82,8 +81,7 @@ body.wide .site-footer { margin-top: 0; }
 .tiles a:hover { text-decoration: none; border-color: var(--text); }
 .tiles strong { font-size: 1.05rem; }
 .tiles span { color: var(--muted); }
-.tiles .live-num { color: var(--accent); font-weight: 600; font-size: 15px; }
-.tiles .live-num:empty { display: none; }
+.tiles .live-num { color: var(--accent); font-weight: 600; font-size: 15px; min-height: 1.5em; margin-top: auto; }
 
 /* /about/ */
 .page-head { padding: 56px 0 8px; }
@@ -122,6 +120,7 @@ body.wide .site-footer { margin-top: 0; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (max-width: 640px) {
+  body.wide main.notfound { padding: 40px 16px; }
   .band { padding: 44px 0; }
   .hero { padding: 36px 0 44px; }
   .case-head { padding: 12px 20px; }
