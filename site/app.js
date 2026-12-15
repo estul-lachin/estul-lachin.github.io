@@ -12,7 +12,7 @@
   const FEED_ROWS = 4;
   const fmt = new Intl.NumberFormat("en");
   const $ = (id) => document.getElementById(id);
-  const get = (url) => fetch(url, { cache: "no-cache" }).then((r) => {
+  const get = (url) => fetch(url, { cache: "no-cache", signal: AbortSignal.timeout?.(12000) }).then((r) => {
     if (!r.ok) throw new Error(url + ": " + r.status);
     return r.json();
   });
@@ -49,8 +49,22 @@
     $("feed").replaceChildren(li);
   }
 
-  get(HP + "recent.json").then((r) => {
-    const evs = (r.events || []).filter((e) => e && Number.isFinite(e.t)).sort((a, b) => b.t - a.t);
+  // Cowrie publishes every minute. Allow for publishing and CDN delays.
+  const maxAge = 15 * 60 * 1000;
+  function renderFeed(r) {
+    const generated = Date.parse(r.generated_at);
+    const age = Date.now() - generated;
+    if (!Number.isFinite(age) || age < -60000 || !Array.isArray(r.events)) {
+      throw new Error("Invalid Cowrie snapshot");
+    }
+    const stamp = new Date(generated).toISOString().slice(0, 16).replace("T", " ");
+    $("feed-note").textContent = "Updated " + stamp + " UTC. ";
+    if (age >= maxAge) {
+      setFeedStatus("Data delayed. Recent activity is unknown.");
+      return;
+    }
+    const evs = r.events.filter((e) => e && Number.isFinite(e.t)).sort((a, b) => b.t - a.t);
+    if (evs.length !== r.events.length) throw new Error("Invalid event time");
     if (!evs.length) {
       setFeedStatus("Quiet hour: no events recorded in the last 60 minutes.");
       return;
@@ -76,11 +90,27 @@
       li.append(t, s);
       feed.appendChild(li);
     }
-    $("feed-note").textContent = fmt.format(evs.length) + " events in the last hour (times in UTC), published without IP addresses.";
-  }).catch((err) => {
-    setFeedStatus("Live feed unavailable right now.");
-    warn(err);
-  });
+    $("feed-note").textContent += fmt.format(evs.length) + (evs.length === 1 ? " event" : " events") + " in the last hour. Times in UTC.";
+  }
+
+  let refreshing = false;
+  async function refreshFeed() {
+    if (document.hidden || refreshing) return;
+    refreshing = true;
+    try {
+      renderFeed(await get(HP + "recent.json"));
+    } catch (err) {
+      setFeedStatus("Live feed unavailable right now.");
+      $("feed-note").textContent = "Recent activity is unknown. ";
+      warn(err);
+    } finally {
+      refreshing = false;
+    }
+  }
+  refreshFeed();
+  setInterval(refreshFeed, 60000);
+  document.addEventListener("visibilitychange", refreshFeed);
+
 
   get(HP + "stats.json").then((s) => {
     $("hp-sessions").textContent = fmt.format(s.totals.sessions || 0) + " attack sessions"
@@ -91,6 +121,7 @@
   }).catch(warn);
 
   get(DET).then((s) => {
+    if (s.rules) $("result-rules").textContent = fmt.format(s.rules);
     if (s.rules) $("det-rules").textContent = fmt.format(s.rules);
     const so = s.soar;
     if (so && so.incidents > 0) {
@@ -102,6 +133,8 @@
   }).catch(warn);
 
   get(GUIDE).then((s) => {
+    if (Number.isInteger(s.incidents_closed_by_me)) $("result-incidents").textContent = fmt.format(s.incidents_closed_by_me);
+    if (s.playbooks) $("result-books").textContent = fmt.format(s.playbooks);
     if (s.playbooks) $("guide-playbooks").textContent = fmt.format(s.playbooks) + " playbooks cross-checked";
   }).catch(warn);
 })();

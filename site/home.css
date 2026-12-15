@@ -131,3 +131,12 @@ body.wide .site-footer { margin-top: 0; }
   .years b { flex: none; }
 }
 .band h2.spaced { margin-top: 56px; }
+
+.results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; font-size: 16px; }
+.results a { border-top: 2px solid var(--accent); padding: 14px 0 36px; color: var(--text); line-height: 1.35; }
+.results strong { display: block; color: var(--accent); font-size: 2rem; font-variant-numeric: tabular-nums; }
+.results small { display: block; margin-top: 5px; color: var(--muted); }
+@media (max-width: 760px) {
+  .results { grid-template-columns: repeat(2, 1fr); gap: 0 16px; font-size: 15px; }
+  .results a { padding-bottom: 24px; }
+}

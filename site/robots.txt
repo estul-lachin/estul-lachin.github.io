@@ -4,3 +4,6 @@ Allow: /
 Sitemap: https://uig.me/sitemap.xml
 Sitemap: https://uig.me/investigations/sitemap.xml
 Sitemap: https://uig.me/writing/sitemap.xml
+Sitemap: https://uig.me/honeypot/sitemap.xml
+Sitemap: https://uig.me/detections/sitemap.xml
+Sitemap: https://uig.me/labs/sitemap.xml

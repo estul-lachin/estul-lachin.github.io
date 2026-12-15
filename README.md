@@ -2,16 +2,16 @@
 
 The home of **https://uig.me**: who I am, what I can do, and where the proof is.
 
-- `/` the home page, with a live "last hour on the honeypot" feed and one live number per project
+- `/` the home page, with a live "last hour on the honeypot" feed and linked results and project summaries
 - `/about/` background, experience, certifications
 
 Everything I write is in its own repo, [writing](https://uig.me/writing). The project sites: [honeypot](https://uig.me/honeypot), [detections](https://uig.me/detections),
 [guide](https://uig.me/investigations), [lab](https://uig.me/labs).
 
 `site/` is plain HTML, CSS and JS, deployed by GitHub Pages. `style.css` is the shared chrome and the notes; `home.css` styles the home, incidents and about pages.
-`app.js` fills the feed from the honeypot's `recent.json` and one live number per project tile from
+`app.js` fills the feed from the honeypot's `recent.json` and the project metrics from
 `https://uig.me/detections/summary.json`, `https://uig.me/investigations/summary.json` and the honeypot's `stats.json` (in the
-`uig-honeypot-data` repo on raw.githubusercontent.com); if one fails, that card just shows no number. A
+`uig-honeypot-data` repo on raw.githubusercontent.com); the results strip falls back to published counts in index.html if a summary is unavailable. Update the two-intrusion count when adding a new confirmed incident. The visible tab refreshes recent.json every minute and marks snapshots 15 minutes old as delayed. A
 Content-Security-Policy meta tag in `index.html` allows only those origins for `fetch`, so a new data source must be
 added there too. `site/.well-known/` is published because the workflow sets `include-hidden-files`.
 

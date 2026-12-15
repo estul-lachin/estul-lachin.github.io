@@ -51,10 +51,10 @@
       <div class="hero-text">
         <p class="kicker">Cybersecurity &amp; SOC · Edmonton, AB</p>
         <h1>Real attacks on my decoy servers, detected and written up.</h1>
-        <p class="lead">I run two decoy servers on the internet. Attackers break in, my alerts catch them, and I
-          investigate the intrusions the way a security operations team does. Everything on this site is that work.</p>
+        <p class="lead">I investigate attacks on two honeypots, build and test detection rules, and triage alerts in Microsoft Sentinel.
+          My reports show what happened, what I missed and how I improved my detections.</p>
         <p class="seeking">Looking for a Tier 1 SOC analyst role. Permanent Resident of Canada. Edmonton, AB or
-          remote.</p>
+          remote in Canada.</p>
         <p class="actions">
           <a class="button" href="/Estul-Lachin-Resume.pdf" type="application/pdf">Résumé (PDF)</a>
           <a class="button secondary" href="mailto:hello@uig.me">hello@uig.me</a>
@@ -63,14 +63,21 @@
       </div>
       <div class="live" id="live">
         <div class="panel">
-          <p class="panel-head">On my honeypot in the last hour</p>
+          <p class="panel-head">Cowrie · last hour</p>
           <ol class="feed" id="feed" aria-live="off"><li class="feed-status">Loading recent honeypot traffic…</li></ol>
         </div>
-        <p class="note"><span id="feed-note">Real traffic, published without IP addresses.</span>
-          <a href="/honeypot/">Watch it live</a></p>
+        <p class="note"><span id="feed-note">Events are published without IP addresses.</span>
+          <a href="/honeypot/">View Cowrie activity</a></p>
       </div>
     </div>
   </section>
+
+  <nav class="wrap results" aria-label="Honeypot project results">
+    <a href="/investigations/#incidents"><strong id="result-incidents">355</strong>Sentinel incidents I triaged and closed<small>Honeypots · includes batch reviews</small></a>
+    <a href="/detections/"><strong id="result-rules">18</strong>Sigma rules tested in CI</a>
+    <a href="/investigations/playbooks/"><strong id="result-books">5</strong>Playbooks verified in three SIEMs</a>
+    <a href="#intrusions"><strong>2</strong>Intrusions investigated on Honeypot #2</a>
+  </nav>
 
   <section class="band tint">
     <div class="wrap">
@@ -97,21 +104,20 @@
 
   <section class="band">
     <div class="wrap">
-      <h2>Incident reports</h2>
+      <h2 id="intrusions">Incident reports</h2>
       <a class="case" href="/writing/inc-002/">
-        <div class="case-head"><span>INC-002</span><span>2026-11-16</span><span>Severity: Medium</span><span>Final report · 2026-11-20</span></div>
+        <div class="case-head"><span>INC-002</span><span>2026-11-16</span><span>Severity: Medium</span><span>Final report · victim stopped 2026-11-27</span></div>
         <div class="case-body">
           <div class="case-main">
             <h3>A second botnet kicked out the first and took over my server</h3>
-            <p>It guessed the new password, killed the first group's miner and tried to reach 509 machines inside my
-              network. It never got administrator rights and nothing got out. A six-minute read.</p>
+            <p>It guessed the new password, killed the first group's miner and tried SSH on 509 internal IP addresses. The host firewall blocked every attempt. The attacker never gained root access. A six-minute read.</p>
             <p class="go">Read the full report</p>
           </div>
           <dl>
             <dt>How they got in</dt><dd>Weak SSH password</dd>
             <dt>What they wanted</dt><dd>Crypto mining, and a base to attack others</dd>
             <dt>What stopped them</dt><dd>No sudo rights and outbound blocking</dd>
-            <dt>What I missed</dt><dd>Scan attempts blocked on the victim, fixed the same day</dd>
+            <dt>What I missed</dt><dd>My gateway alert missed scans blocked on the victim. I added a host rule that day.</dd>
           </dl>
         </div>
       </a>
@@ -171,9 +177,10 @@
     <div class="wrap">
       <h2>All the work, in one place</h2>
       <div class="tiles">
-        <a href="/honeypot/"><strong>Honeypots</strong><span>Two decoy servers and what hits them, live</span><span class="live-num" id="hp-sessions"></span></a>
+        <a href="/honeypot/"><strong>Honeypots</strong><span>Live SSH and Telnet activity from my Cowrie honeypot</span><span class="live-num" id="hp-sessions"></span></a>
         <a href="/detections/"><strong>Detections</strong><span>Alert rules and the automation behind them</span><span class="live-num" id="det-incidents"></span></a>
-        <a href="/investigations/"><strong>Investigations</strong><span>Cases and playbooks in three SIEM tools</span><span class="live-num" id="guide-playbooks"></span></a>
+        <a href="/investigations/"><strong>Investigations</strong><span>Sentinel incident ledger and playbooks for three SIEMs</span><span class="live-num" id="guide-playbooks"></span></a>
+        <a href="/labs/#projects"><strong>Labs</strong><span>Wazuh rule validation and Sentinel triage</span><span class="live-num">View documented projects</span></a>
       </div>
     </div>
   </section>
