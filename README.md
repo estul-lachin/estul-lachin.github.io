@@ -25,3 +25,5 @@ Link preview image: `site/og-image.png` (1200x630) is rendered from `assets/og-i
   --force-device-scale-factor=1 --window-size=1200,630 --screenshot="$PWD/site/og-image.png" \
   "file://$PWD/assets/og-image.html"
 ```
+
+Public résumé PDF: `tools/make_resume.py` renders a Job Radar `master_resume.json` to HTML for Chrome PDF printing (`--public` strips the phone number for `site/Estul-Lachin-Resume.pdf`; keep source JSON and generated HTML out of git).

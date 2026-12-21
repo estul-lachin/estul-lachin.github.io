@@ -1,2 +1,5 @@
 .DS_Store
 site/data/
+tools/__pycache__/
+master_resume.json
+resume.html
