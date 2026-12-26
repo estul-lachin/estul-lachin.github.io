@@ -57,10 +57,6 @@ SUMMARY_BOLD = (
     ["three and a half years of freelance experience", "CompTIA A+ and Security+"]
 )
 BULLET_BOLD = [
-    "18 Sigma rules",
-    "71 attack and 115 look-alike events",
-    "SOAR playbooks (Azure Logic Apps)",
-    "5 cross-SIEM investigation playbooks",
     "7 scheduled detections",
     "approximately 12 users across three small businesses",
     "systemd timers and Python scripts",
@@ -68,8 +64,7 @@ BULLET_BOLD = [
 
 caps = "; ".join(c["text"] for c in s["capabilities"])
 parts.append("<h2>Summary</h2>")
-honeypot = (" Builds and runs a live SSH/Telnet honeypot that streams to Microsoft Sentinel, with Sigma detections"
-            " tested in CI and SOAR playbooks that enrich every incident.") if CYBER else ""
+honeypot = (" Builds and runs a live SSH/Telnet honeypot that streams to Microsoft Sentinel and Splunk.") if CYBER else ""
 summary_text = f"{s['experience']} {s['credentials']}{honeypot}"
 parts.append(f"<p>{emphasize(summary_text, SUMMARY_BOLD, limit=len(SUMMARY_BOLD))}</p>")
 

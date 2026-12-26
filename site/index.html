@@ -6,16 +6,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Estul Lachin · Cybersecurity &amp; SOC, Edmonton</title>
-<meta name="description" content="Estul Lachin · Cybersecurity &amp; SOC in Edmonton, AB. CI-tested Sigma detections for Splunk and Microsoft Sentinel, plus live honeypot telemetry.">
+<meta name="description" content="Estul Lachin · Cybersecurity &amp; SOC in Edmonton, AB. Tier 1 alert triage, SIEM analysis, and live honeypot telemetry.">
 <meta property="og:title" content="Estul Lachin · Cybersecurity &amp; SOC, Edmonton">
-<meta property="og:description" content="Estul Lachin · Cybersecurity &amp; SOC in Edmonton, AB. CI-tested Sigma detections for Splunk and Microsoft Sentinel, plus live honeypot telemetry.">
+<meta property="og:description" content="Estul Lachin · Cybersecurity &amp; SOC in Edmonton, AB. Tier 1 alert triage, SIEM analysis, and live honeypot telemetry.">
 <meta property="og:url" content="https://uig.me/">
 <meta property="og:type" content="profile">
 <link rel="canonical" href="https://uig.me/">
 <meta property="og:image" content="https://uig.me/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Estul Lachin · Cybersecurity &amp; SOC: tested detections and honeypot telemetry">
+<meta property="og:image:alt" content="Estul Lachin · Cybersecurity &amp; SOC: alert triage and honeypot telemetry">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -36,7 +36,6 @@
   <div class="wrap">
     <a class="brand" href="/" aria-current="page">Estul Lachin</a>
     <nav>
-      <a href="/detections/">Detections</a>
       <a href="/honeypot/">Honeypot</a>
       <a href="/#about">About</a>
       <a href="/Estul-Lachin-Resume.pdf">Résumé</a>
@@ -49,8 +48,8 @@
     <div class="wrap">
       <div class="hero-text">
         <p class="kicker">Cybersecurity &amp; SOC · Edmonton, AB</p>
-        <h1>Real attack telemetry, turned into tested detections.</h1>
-        <p class="lead">I build CI-tested Sigma rules for Splunk and Microsoft Sentinel, capture real internet attack traffic with honeypot and IDS sensors, and triage security alerts.</p>
+        <h1>Real attack telemetry, analysed in Microsoft Sentinel and Splunk.</h1>
+        <p class="lead">I triage security alerts in Splunk ES, IBM QRadar, and Microsoft Sentinel, and run honeypot and IDS sensors to study real unsolicited internet traffic.</p>
         <p class="seeking">Looking for a Tier 1 SOC analyst role. Permanent Resident of Canada. Edmonton, AB or remote in Canada.</p>
         <p class="actions">
           <a class="button" href="/Estul-Lachin-Resume.pdf" type="application/pdf">Résumé (PDF)</a>
@@ -64,18 +63,12 @@
 
   <section class="band tint" id="projects">
     <div class="wrap">
-      <h2>Projects</h2>
+      <h2>Project</h2>
       <div class="projects">
-        <a class="project-card" href="/detections/">
-          <p class="project-meta">Sigma · SPL · KQL · Microsoft Sentinel · Splunk</p>
-          <h3>Detection-as-Code &amp; SOAR</h3>
-          <p>18 Sigma rules mapped to 18 MITRE ATT&amp;CK techniques, validated in CI against 71 attack and 115 look-alike events, converted to Splunk SPL and Sentinel KQL, and paired with Azure Logic Apps enrichment.</p>
-          <span class="go">Explore detections</span>
-        </a>
         <a class="project-card" href="/honeypot/">
           <p class="project-meta">Cowrie · Suricata · Microsoft Sentinel · Splunk</p>
           <h3>Honeypot &amp; SIEM Pipeline</h3>
-          <p>Hardened Cowrie SSH/Telnet honeypot and passive Suricata IDS streaming unsolicited internet attacks to Microsoft Sentinel, with MITRE ATT&amp;CK mapping, AbuseIPDB reputation checks, and weekly reports.</p>
+          <p>Hardened Cowrie SSH/Telnet honeypot and passive Suricata IDS streaming unsolicited internet attacks to Microsoft Sentinel and a local Splunk app, with MITRE ATT&amp;CK mapping, AbuseIPDB reputation checks, and weekly reports.</p>
           <span class="go">View honeypot telemetry</span>
         </a>
       </div>
@@ -92,7 +85,7 @@
           Alibaba Cloud, and Linode, and digging through logs whenever something broke.</p>
         <p>Troubleshooting through logs is what drew me to security operations. In 2026 I earned CompTIA Security+ and
           A+, joined Cydeo's Cybersecurity / SOC Program to triage alerts in Splunk ES and IBM QRadar, and built the
-          honeypot and detection-as-code pipeline above to keep practising on real traffic.</p>
+          honeypot and SIEM pipeline above to keep practising on real traffic.</p>
       </div>
 
       <div class="cols about-cols">
@@ -114,7 +107,7 @@
           <h3>Tools</h3>
           <ul class="plain">
             <li><strong>SIEM &amp; EDR</strong><span class="when">Microsoft Sentinel, Splunk, Wazuh, IBM QRadar, CrowdStrike Falcon</span></li>
-            <li><strong>Detection &amp; analysis</strong><span class="when">Sigma, KQL, SPL, Suricata, Wireshark, MITRE ATT&amp;CK</span></li>
+            <li><strong>Analysis &amp; IDS</strong><span class="when">KQL, SPL, Suricata, Wireshark, MITRE ATT&amp;CK</span></li>
             <li><strong>Systems</strong><span class="when">Linux, Windows, Docker, Azure, Python, Bash</span></li>
           </ul>
         </div>

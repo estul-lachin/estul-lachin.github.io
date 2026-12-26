@@ -2,5 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://uig.me/sitemap.xml
-Sitemap: https://uig.me/detections/sitemap.xml
 Sitemap: https://uig.me/honeypot/sitemap.xml
