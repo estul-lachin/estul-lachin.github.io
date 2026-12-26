@@ -16,7 +16,6 @@ CYBER = "cyber" in d.get("version", "")
 PICK = {} if not CYBER else {
     "Cybersecurity / SOC Program": [1, 2, 3, 4, 5, 7, 8],
     "IT Support Specialist (Freelance)": [0, 1, 2],
-    "Cybersecurity Home Lab": [0, 2, 3],
 }
 
 idn = d["identity"]
@@ -61,7 +60,7 @@ BULLET_BOLD = [
     "18 Sigma rules",
     "71 attack and 115 look-alike events",
     "SOAR playbooks (Azure Logic Apps)",
-    "5 investigation playbooks",
+    "5 cross-SIEM investigation playbooks",
     "7 scheduled detections",
     "approximately 12 users across three small businesses",
     "systemd timers and Python scripts",
