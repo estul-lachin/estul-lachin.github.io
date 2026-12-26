@@ -1,4 +1,4 @@
-# uig-home
+# estul-lachin.github.io
 
 The home of **https://uig.me**: a static single-page portfolio with a link to [honeypot](https://uig.me/honeypot/) and the public résumé PDF.
 
