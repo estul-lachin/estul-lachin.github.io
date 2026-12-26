@@ -1,26 +1,18 @@
 # uig-home
 
-The home of **https://uig.me**: who I am, what I can do, and where the proof is.
+The home of **https://uig.me**: a static single-page portfolio with links to the two active project sites, [detections](https://uig.me/detections/) and [honeypot](https://uig.me/honeypot/), plus the public résumé PDF.
 
-- `/` the home page, with a live "last hour on the honeypot" feed and linked results and project summaries
-- `/about/` background, experience, certifications
+`site/` is plain HTML and CSS (no JavaScript on `/`), deployed by GitHub Pages. `style.css` holds the shared chrome and tokens; `home.css` styles the home page. Static redirect stubs (`/about/`, `/writing/`, `/investigations/`, `/labs/`) and `404.html` + `404.js` catch legacy links so older résumés never hit a dead end. `site/.well-known/` is published because the workflow sets `include-hidden-files`.
 
-Everything I write is in its own repo, [writing](https://uig.me/writing). The project sites: [honeypot](https://uig.me/honeypot), [detections](https://uig.me/detections),
-[guide](https://uig.me/investigations), [lab](https://uig.me/labs).
+Local preview:
 
-`site/` is plain HTML, CSS and JS, deployed by GitHub Pages. `style.css` is the shared chrome and the notes; `home.css` styles the home, incidents and about pages.
-`app.js` fills the feed from the honeypot's `recent.json` and the project metrics from
-`https://uig.me/detections/summary.json`, `https://uig.me/investigations/summary.json` and the honeypot's `stats.json` (in the
-`uig-honeypot-data` repo on raw.githubusercontent.com); the results strip falls back to published counts in index.html if a summary is unavailable. Update the two-intrusion count when adding a new confirmed incident. The visible tab refreshes recent.json every minute and marks snapshots 15 minutes old as delayed. A
-Content-Security-Policy meta tag in `index.html` allows only those origins for `fetch`, so a new data source must be
-added there too. `site/.well-known/` is published because the workflow sets `include-hidden-files`.
-
-Local preview with fixtures: put a `recent.json`, a `stats.json`, a `detections.json` and a `guide.json` in `site/data/`, then
-`python3 -m http.server -d site 8000` and open `http://127.0.0.1:8000/?local=1`.
+```sh
+python3 -m http.server -d site 8000
+```
 
 Link preview image: `site/og-image.png` (1200x630) is rendered from `assets/og-image.html` with Chrome:
 
-```
+```sh
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
   --force-device-scale-factor=1 --window-size=1200,630 --screenshot="$PWD/site/og-image.png" \
   "file://$PWD/assets/og-image.html"

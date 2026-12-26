@@ -3,26 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Estul Lachin · Cybersecurity &amp; SOC, Edmonton</title>
-<meta name="description" content="Estul Lachin · Cybersecurity &amp; SOC in Edmonton, AB. I run decoy servers, detect what attackers do on them and investigate the intrusions.">
+<meta name="description" content="Estul Lachin · Cybersecurity &amp; SOC in Edmonton, AB. CI-tested Sigma detections for Splunk and Microsoft Sentinel, plus live honeypot telemetry.">
 <meta property="og:title" content="Estul Lachin · Cybersecurity &amp; SOC, Edmonton">
-<meta property="og:description" content="Estul Lachin · Cybersecurity &amp; SOC in Edmonton, AB. I run decoy servers, detect what attackers do on them and investigate the intrusions.">
+<meta property="og:description" content="Estul Lachin · Cybersecurity &amp; SOC in Edmonton, AB. CI-tested Sigma detections for Splunk and Microsoft Sentinel, plus live honeypot telemetry.">
 <meta property="og:url" content="https://uig.me/">
 <meta property="og:type" content="profile">
 <link rel="canonical" href="https://uig.me/">
 <meta property="og:image" content="https://uig.me/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Estul Lachin · Cybersecurity &amp; SOC: real attacks, detected and written up">
+<meta property="og:image:alt" content="Estul Lachin · Cybersecurity &amp; SOC: tested detections and honeypot telemetry">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/home.css">
-<script defer src="/app.js"></script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Person", "name": "Estul Lachin", "url": "https://uig.me/",
  "jobTitle": "Cybersecurity analyst",
@@ -37,9 +36,9 @@
   <div class="wrap">
     <a class="brand" href="/" aria-current="page">Estul Lachin</a>
     <nav>
-      <a href="/#work">Work</a>
-      <a href="/writing/">Writing</a>
-      <a href="/about/">About</a>
+      <a href="/detections/">Detections</a>
+      <a href="/honeypot/">Honeypot</a>
+      <a href="/#about">About</a>
       <a href="/Estul-Lachin-Resume.pdf">Résumé</a>
     </nav>
   </div>
@@ -50,138 +49,89 @@
     <div class="wrap">
       <div class="hero-text">
         <p class="kicker">Cybersecurity &amp; SOC · Edmonton, AB</p>
-        <h1>Real attacks on my decoy servers, detected and written up.</h1>
-        <p class="lead">I investigate attacks on two honeypots, build and test detection rules, and triage alerts in Microsoft Sentinel.
-          My reports show what happened, what I missed and how I improved my detections.</p>
-        <p class="seeking">Looking for a Tier 1 SOC analyst role. Permanent Resident of Canada. Edmonton, AB or
-          remote in Canada.</p>
+        <h1>Real attack telemetry, turned into tested detections.</h1>
+        <p class="lead">I build CI-tested Sigma rules for Splunk and Microsoft Sentinel, capture real internet attack traffic with honeypot and IDS sensors, and triage security alerts.</p>
+        <p class="seeking">Looking for a Tier 1 SOC analyst role. Permanent Resident of Canada. Edmonton, AB or remote in Canada.</p>
         <p class="actions">
           <a class="button" href="/Estul-Lachin-Resume.pdf" type="application/pdf">Résumé (PDF)</a>
           <a class="button secondary" href="mailto:hello@uig.me">hello@uig.me</a>
           <a class="button secondary" href="https://www.linkedin.com/in/estul-lachin">LinkedIn</a>
+          <a class="button secondary" href="https://github.com/estul-lachin">GitHub</a>
         </p>
       </div>
-      <div class="live" id="live">
-        <div class="panel">
-          <p class="panel-head">Cowrie · last hour</p>
-          <ol class="feed" id="feed" aria-live="off"><li class="feed-status">Loading recent honeypot traffic…</li></ol>
-        </div>
-        <p class="note"><span id="feed-note">Events are published without IP addresses.</span>
-          <a href="/honeypot/">View Cowrie activity</a></p>
+    </div>
+  </section>
+
+  <section class="band tint" id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="projects">
+        <a class="project-card" href="/detections/">
+          <p class="project-meta">Sigma · SPL · KQL · Microsoft Sentinel · Splunk</p>
+          <h3>Detection-as-Code &amp; SOAR</h3>
+          <p>18 Sigma rules mapped to 18 MITRE ATT&amp;CK techniques, validated in CI against 71 attack and 115 look-alike events, converted to Splunk SPL and Sentinel KQL, and paired with Azure Logic Apps enrichment.</p>
+          <span class="go">Explore detections</span>
+        </a>
+        <a class="project-card" href="/honeypot/">
+          <p class="project-meta">Cowrie · Suricata · Microsoft Sentinel · Splunk</p>
+          <h3>Honeypot &amp; SIEM Pipeline</h3>
+          <p>Hardened Cowrie SSH/Telnet honeypot and passive Suricata IDS streaming unsolicited internet attacks to Microsoft Sentinel, with MITRE ATT&amp;CK mapping, AbuseIPDB reputation checks, and weekly reports.</p>
+          <span class="go">View honeypot telemetry</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <nav class="wrap results" aria-label="Honeypot project results">
-    <a href="/investigations/#incidents"><strong id="result-incidents">355</strong>Sentinel incidents I triaged and closed<small>Honeypots · includes batch reviews</small></a>
-    <a href="/detections/"><strong id="result-rules">18</strong>Sigma rules tested in CI</a>
-    <a href="/investigations/playbooks/"><strong id="result-books">5</strong>Playbooks verified in three SIEMs</a>
-    <a href="#intrusions"><strong>2</strong>Intrusions investigated on Honeypot #2</a>
-  </nav>
-
-  <section class="band tint">
+  <section class="band" id="about">
     <div class="wrap">
-      <h2>What I can do on day one</h2>
-      <div class="cards">
-        <article>
-          <h3>Triage alerts</h3>
-          <p>Decide whether an alert is a real threat, a false alarm, or expected, and write down why.</p>
-          <p class="proof"><strong>Proof:</strong> <a href="/investigations/#incidents">my incident ledger in Microsoft Sentinel</a></p>
-        </article>
-        <article>
-          <h3>Investigate and report</h3>
-          <p>Follow an intrusion from the first login to the last command, then write a report a manager can act on.</p>
-          <p class="proof"><strong>Proof:</strong> <a href="/writing/">my incident reports and investigations</a></p>
-        </article>
-        <article>
-          <h3>Write and test detections</h3>
-          <p>Turn attacker behaviour into alert rules for Splunk and Microsoft Sentinel, tested before they go live.</p>
-          <p class="proof"><strong>Proof:</strong> <a href="/detections/"><span id="det-rules">my</span> detection rules, each with test cases</a></p>
-        </article>
+      <h2>About</h2>
+      <p class="about-meta">Edmonton, Alberta · Permanent Resident of Canada · English, Turkish, and Chinese.</p>
+      <div class="prose-wide">
+        <p>I studied engineering at Jilin University. From 2022 to 2026 I was the only IT person for three small online
+          businesses—supporting users by phone and remote desktop, maintaining payment websites and APIs on AWS,
+          Alibaba Cloud, and Linode, and digging through logs whenever something broke.</p>
+        <p>Troubleshooting through logs is what drew me to security operations. In 2026 I earned CompTIA Security+ and
+          A+, joined Cydeo's Cybersecurity / SOC Program to triage alerts in Splunk ES and IBM QRadar, and built the
+          honeypot and detection-as-code pipeline above to keep practising on real traffic.</p>
+      </div>
+
+      <div class="cols about-cols">
+        <div>
+          <h3>Experience</h3>
+          <ul class="plain">
+            <li><strong>Cybersecurity / SOC Program, Cydeo</strong> (remote)<span class="when">Apr 2026 – present</span>Tier 1 alert triage in Splunk ES and IBM QRadar, phishing analysis, incident reports in Jira</li>
+            <li><strong>Freelance IT support</strong><span class="when">Sep 2022 – Mar 2026</span>Remote user support, network troubleshooting, websites and cloud-hosted services for three small businesses</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Education</h3>
+          <ul class="plain">
+            <li><strong>IT Service Technician</strong>, Solomon College, Edmonton<span class="when">2026 · 16-week employment training program</span></li>
+            <li><strong>Bachelor's degree, Exploration Technology and Engineering</strong>, Jilin University<span class="when">2008 – 2012</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Tools</h3>
+          <ul class="plain">
+            <li><strong>SIEM &amp; EDR</strong><span class="when">Microsoft Sentinel, Splunk, Wazuh, IBM QRadar, CrowdStrike Falcon</span></li>
+            <li><strong>Detection &amp; analysis</strong><span class="when">Sigma, KQL, SPL, Suricata, Wireshark, MITRE ATT&amp;CK</span></li>
+            <li><strong>Systems</strong><span class="when">Linux, Windows, Docker, Azure, Python, Bash</span></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <h2 id="intrusions">Incident reports</h2>
-      <a class="case" href="/writing/inc-002/">
-        <div class="case-head"><span>INC-002</span><span>2026-11-16</span><span>Severity: Medium</span><span>Final report · victim stopped 2026-11-27</span></div>
-        <div class="case-body">
-          <div class="case-main">
-            <h3>A second botnet kicked out the first and took over my server</h3>
-            <p>It guessed the new password, killed the first group's miner and tried SSH on 509 internal IP addresses. The host firewall blocked every attempt. The attacker never gained root access. A six-minute read.</p>
-            <p class="go">Read the full report</p>
-          </div>
-          <dl>
-            <dt>How they got in</dt><dd>Weak SSH password</dd>
-            <dt>What they wanted</dt><dd>Crypto mining, and a base to attack others</dd>
-            <dt>What stopped them</dt><dd>No sudo rights and outbound blocking</dd>
-            <dt>What I missed</dt><dd>My gateway alert missed scans blocked on the victim. I added a host rule that day.</dd>
-          </dl>
-        </div>
-      </a>
-      <a class="case" href="/writing/inc-001/">
-        <div class="case-head"><span>INC-001</span><span>2026-11-14</span><span>Severity: Medium</span><span>Final report · updated 2026-11-16</span></div>
-        <div class="case-body">
-          <div class="case-main">
-            <h3>A botnet broke into my server and planted a cryptominer</h3>
-            <p>It guessed a password, came back two hours later and installed a miner. It never got administrator
-              rights and never reached the internet. A ten-minute read.</p>
-            <p class="go">Read the full report</p>
-          </div>
-          <dl>
-            <dt>How they got in</dt><dd>Weak SSH password</dd>
-            <dt>What they wanted</dt><dd>Cryptocurrency mining</dd>
-            <dt>What stopped them</dt><dd>Two layers of outbound blocking</dd>
-            <dt>What I missed</dt><dd>Four detection gaps, fixed the same night</dd>
-          </dl>
-        </div>
-      </a>
-      <p class="more-cases"><a href="/writing/">All incident reports, investigations and notes</a></p>
-    </div>
-  </section>
-
-  <section class="band tint story">
-    <div class="wrap">
-      <div class="story-text">
-        <h2>How I got here</h2>
-        <p>I trained as an engineer, then spent three and a half years as the only IT person for three small online
-          businesses: their users, their servers, their outages. Reading logs to find out what broke is what led me
-          to security.</p>
-        <p><a href="/about/">More about me</a></p>
-      </div>
-      <ol class="years">
-        <li><b>2026 – now</b><span>Cybersecurity / SOC Program, Cydeo · CompTIA Security+ and A+ · this site</span></li>
-        <li><b>2022 – 2026</b><span>Freelance IT support for three small businesses</span></li>
-        <li><b>2008 – 2012</b><span>Bachelor's degree in engineering, Jilin University</span></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="band certs-strip">
+  <section class="band tint" id="certifications">
     <div class="wrap">
       <h2>Certifications</h2>
-      <ul class="badge-row">
-        <li><a href="https://www.credly.com/badges/0ad03319-76a9-4370-ad02-18248eb24f2d/public_url" rel="noopener" title="CompTIA Security+, Jun 2026 · expires Jun 2029"><img src="/badges/security-plus.png" width="88" height="88" alt="CompTIA Security+"></a></li>
-        <li><a href="https://www.credly.com/badges/264b7626-2369-47c3-bcc1-269dbd2f9321/public_url" rel="noopener" title="CompTIA A+, Nov 2026 · expires Nov 2029"><img src="/badges/a-plus.png" width="88" height="88" alt="CompTIA A+"></a></li>
-        <li><a href="https://www.credly.com/badges/922b8039-3667-49e6-b933-8e15fd46b0fe/public_url" rel="noopener" title="Google IT Support Professional Certificate, Oct 2026"><img src="/badges/google-it-support.png" width="88" height="88" alt="Google IT Support Professional Certificate"></a></li>
-        <li><a href="https://www.coursera.org/account/accomplishments/specialization/K2ODTJF7XXWV" rel="noopener" title="Google AI Specialization, Oct 2026"><span class="badge-ph" aria-hidden="true">Google AI</span><span class="sr">Google AI Specialization</span></a></li>
-        <li><a href="https://www.credly.com/badges/819c144a-36e1-4c94-b57d-d1dbb81f7f6a" rel="noopener" title="Google IT Automation with Python Professional Certificate, Aug 2024"><img src="/badges/google-it-automation.png" width="88" height="88" alt="Google IT Automation with Python Professional Certificate"></a></li>
+      <ul class="badges">
+        <li><img src="/badges/security-plus.png" width="88" height="88" alt="" loading="lazy"><div><strong>CompTIA Security+</strong><span class="when">CompTIA · Jun 2026 – Jun 2029</span><a href="https://www.credly.com/badges/0ad03319-76a9-4370-ad02-18248eb24f2d/public_url" rel="noopener">Verify on Credly</a></div></li>
+        <li><img src="/badges/a-plus.png" width="88" height="88" alt="" loading="lazy"><div><strong>CompTIA A+</strong><span class="when">CompTIA · Nov 2026 – Nov 2029</span><a href="https://www.credly.com/badges/264b7626-2369-47c3-bcc1-269dbd2f9321/public_url" rel="noopener">Verify on Credly</a></div></li>
+        <li><img src="/badges/google-it-support.png" width="88" height="88" alt="" loading="lazy"><div><strong>Google IT Support Professional Certificate</strong><span class="when">Google · Coursera · Oct 2026</span><a href="https://www.credly.com/badges/922b8039-3667-49e6-b933-8e15fd46b0fe/public_url" rel="noopener">Verify on Credly</a></div></li>
+        <li><span class="badge-ph" aria-hidden="true">Google AI</span><div><strong>Google AI Specialization</strong><span class="when">Google · Coursera · 8 courses · Oct 2026</span><a href="https://www.coursera.org/account/accomplishments/specialization/K2ODTJF7XXWV" rel="noopener">Verify on Coursera</a></div></li>
+        <li><img src="/badges/google-it-automation.png" width="88" height="88" alt="" loading="lazy"><div><strong>Google IT Automation with Python Professional Certificate</strong><span class="when">Google · Coursera · Aug 2024</span><a href="https://www.credly.com/badges/819c144a-36e1-4c94-b57d-d1dbb81f7f6a" rel="noopener">Verify on Credly</a></div></li>
       </ul>
-      <p><a href="/about/#certifications">Issue dates and verification links</a></p>
-    </div>
-  </section>
-
-  <section class="band" id="work">
-    <div class="wrap">
-      <h2>All the work, in one place</h2>
-      <div class="tiles">
-        <a href="/honeypot/"><strong>Honeypots</strong><span>Live SSH and Telnet activity from my Cowrie honeypot</span><span class="live-num" id="hp-sessions"></span></a>
-        <a href="/detections/"><strong>Detections</strong><span>Alert rules and the automation behind them</span><span class="live-num" id="det-incidents"></span></a>
-        <a href="/investigations/"><strong>Investigations</strong><span>Sentinel incident ledger and playbooks for three SIEMs</span><span class="live-num" id="guide-playbooks"></span></a>
-        <a href="/labs/#projects"><strong>Labs</strong><span>Wazuh rule validation and Sentinel triage</span><span class="live-num">View documented projects</span></a>
-      </div>
     </div>
   </section>
 </main>
@@ -192,7 +142,6 @@
     <a href="https://www.linkedin.com/in/estul-lachin">LinkedIn</a> ·
     <a href="https://github.com/estul-lachin">GitHub</a> ·
     <a href="https://github.com/estul-lachin/estul-lachin.github.io">Source</a>
-    <p class="credit" id="updated"></p>
   </div>
 </footer>
 </body>
